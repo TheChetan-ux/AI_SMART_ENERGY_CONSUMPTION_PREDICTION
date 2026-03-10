@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Electricity Demand Forecast Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>AI Electricity Demand Forecast Dashboard (City Level)</h1>
+    <p>Historical analytics and AI-powered 7-day city demand forecast</p>
+  </header>
+
+  <main class="dashboard-grid">
+    <section class="card card-wide">
+      <h2>National Overview</h2>
+      <div class="stats-row">
+        <div class="stat-box">
+          <span>Total Demand</span>
+          <strong id="totalDemand">-</strong>
+        </div>
+        <div class="stat-box">
+          <span>Average National Demand</span>
+          <strong id="avgDemand">-</strong>
+        </div>
+        <div class="stat-box">
+          <span>RMSE / MAE</span>
+          <strong id="metrics">-</strong>
+        </div>
+        <div class="stat-box">
+          <span>Data Cleaning</span>
+          <strong id="cleaningInfo">-</strong>
+        </div>
+      </div>
+      <div class="chart-grid">
+        <canvas id="cityDemandChart"></canvas>
+        <canvas id="nationalTrendChart"></canvas>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Top 5 Consumption Cities</h2>
+      <ol id="topCities" class="city-list"></ol>
+      <h3>Lowest Consumption Cities</h3>
+      <ol id="lowCities" class="city-list"></ol>
+    </section>
+
+    <section class="card">
+      <h2>City Interactive Chart</h2>
+      <p>Click any bar to load city details.</p>
+      <canvas id="interactiveCityChart"></canvas>
+    </section>
+
+    <section class="card card-wide">
+      <h2 id="cityTitle">City Detail</h2>
+      <div class="stats-row">
+        <div class="stat-box"><span>Average Demand</span><strong id="cityAvg">-</strong></div>
+        <div class="stat-box"><span>Peak Date</span><strong id="cityPeak">-</strong></div>
+        <div class="stat-box"><span>Lowest Date</span><strong id="cityLow">-</strong></div>
+        <div class="stat-box"><span>Next Day Prediction</span><strong id="cityPred">-</strong></div>
+      </div>
+      <div class="chart-grid">
+        <canvas id="cityHistoryChart"></canvas>
+        <canvas id="tempVsDemandChart"></canvas>
+        <canvas id="cityForecastChart"></canvas>
+      </div>
+    </section>
+
+    <section class="card card-wide">
+      <h2>Forecast Panel</h2>
+      <div class="forecast-controls">
+        <label for="forecastDaySelect">Forecast Day</label>
+        <select id="forecastDaySelect">
+          <option value="0">Day +1</option>
+          <option value="1">Day +2</option>
+          <option value="2">Day +3</option>
+          <option value="3">Day +4</option>
+          <option value="4">Day +5</option>
+          <option value="5">Day +6</option>
+          <option value="6">Day +7</option>
+        </select>
+        <label for="forecastSortSelect">Sort By</label>
+        <select id="forecastSortSelect">
+          <option value="predicted_demand">Predicted Demand</option>
+          <option value="city">City Name</option>
+          <option value="upper_bound">Upper Bound</option>
+          <option value="lower_bound">Lower Bound</option>
+        </select>
+      </div>
+      <div id="forecastPanel" class="forecast-panel"></div>
+      <div class="table-wrap">
+        <table class="forecast-table">
+          <thead>
+            <tr>
+              <th>City</th>
+              <th>Date</th>
+              <th>Predicted Demand</th>
+              <th>Lower Bound</th>
+              <th>Upper Bound</th>
+            </tr>
+          </thead>
+          <tbody id="forecastTableBody"></tbody>
+        </table>
+      </div>
+      <canvas id="allForecastChart"></canvas>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="{{ url_for('static', filename='charts.js') }}"></script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
